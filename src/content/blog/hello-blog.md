@@ -56,7 +56,7 @@ public void grant(DonationCommand command) {
 복잡한 설정 없이 오래 굴러가게 하려고 **[Astro](https://astro.build)** 로 만들었습니다.
 
 - 글은 마크다운 파일 하나이고, 빌드하면 정적 HTML이 됩니다.
-- GitHub에 푸시하면 GitHub Actions가 빌드해 GitHub Pages에 올립니다. 서버도, 비용도 없습니다.
+- 빌드 결과를 GitHub의 `gh-pages` 브랜치에 올리면 GitHub Pages가 그대로 서빙합니다. 서버도, 비용도 없습니다.
 - 본문 폰트는 **Pretendard**, 코드는 Shiki로 칠합니다.
 - 화면 설정이 어두우면 자동으로 다크 모드가 됩니다. 오른쪽 위 버튼으로 직접 바꿀 수도 있습니다.
 
@@ -75,6 +75,6 @@ tags: ["트랜잭션", "MySQL"]
 본문을 여기에 씁니다.
 ```
 
-푸시하고 1~2분 뒤면 글이 올라와 있습니다. RSS로 구독하실 분은 [여기](/rss.xml)를 쓰시면 됩니다.
+빌드해서 올리고 1~2분 뒤면 글이 올라와 있습니다. RSS로 구독하실 분은 [여기](/rss.xml)를 쓰시면 됩니다.
 
 읽어 주셔서 고맙습니다. 다음 글에서 뵙겠습니다.
