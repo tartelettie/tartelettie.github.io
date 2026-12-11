@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="ko"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>블로그를 시작하며 · tartelettie.dev</title><meta name="description" content="기록을 남기는 블로그를 시작합니다. 무엇을 쓸지, 어떻게 만들었는지 짧게 정리했습니다."><meta name="author" content="히수"><link rel="canonical" href="https://tartelettie.github.io/posts/hello-blog/"><link rel="alternate" type="application/rss+xml" title="tartelettie.dev" href="https://tartelettie.github.io/rss.xml"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="article"><meta property="og:title" content="블로그를 시작하며"><meta property="og:description" content="기록을 남기는 블로그를 시작합니다. 무엇을 쓸지, 어떻게 만들었는지 짧게 정리했습니다."><meta property="og:url" content="https://tartelettie.github.io/posts/hello-blog/"><meta property="og:site_name" content="tartelettie.dev"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="블로그를 시작하며"><meta name="twitter:description" content="기록을 남기는 블로그를 시작합니다. 무엇을 쓸지, 어떻게 만들었는지 짧게 정리했습니다."><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><script>
+      // 첫 페인트 전에 저장된 테마를 적용해 깜빡임을 막습니다.
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/about.CzYuer0B.css"></head> <body> <a class="skip-link" href="#main">본문으로 건너뛰기</a> <header class="site-header"> <div class="header-inner"> <a class="brand" href="/"> <span class="brand-dot" aria-hidden="true"></span>tartelettie<span class="brand-tld">.dev</span> </a> <nav class="site-nav" aria-label="주요 메뉴"> <a href="/" class="active" aria-current="page"> 글 </a><a href="/tags/" class> 태그 </a><a href="/about/" class> 소개 </a> </nav> <button id="theme-toggle" class="theme-toggle" type="button" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환"> <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"> <circle cx="12" cy="12" r="4.1"></circle> <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"> <path d="M20.6 14.7A8.7 8.7 0 0 1 9.3 3.4a8.7 8.7 0 1 0 11.3 11.3z"></path> </svg> </button> </div> </header> <script type="module">const r=document.getElementById("theme-toggle"),e=document.documentElement;function c(){const t=e.getAttribute("data-theme");return t==="light"||t==="dark"?t:window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}r?.addEventListener("click",()=>{const t=c()==="dark"?"light":"dark";e.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch{}});</script> <main id="main"> <div class="wrap">  <article> <header class="post-header"> <div class="tag-row"> <a class="tag" href="/tags/회고/">
+#회고 </a><a class="tag" href="/tags/블로그/">
+#블로그 </a> </div> <h1 class="post-title">블로그를 시작하며</h1> <div class="post-meta"> <time datetime="2026-12-11T00:00:00.000Z">2026년 12월 11일</time> <span>2분 읽기</span>  </div> </header> <nav class="toc" aria-label="목차"> <p class="toc-title">목차</p> <ol> <li class="depth-2"> <a href="#왜-또-블로그인가">왜 또 블로그인가</a> </li><li class="depth-2"> <a href="#여기에-자주-나올-주제">여기에 자주 나올 주제</a> </li><li class="depth-2"> <a href="#이-블로그를-만든-방법">이 블로그를 만든 방법</a> </li><li class="depth-2"> <a href="#새-글은-이렇게-쌓입니다">새 글은 이렇게 쌓입니다</a> </li> </ol> </nav> <div class="prose">  <p>안녕하세요, 백엔드 개발자 히수입니다.</p>
+<p>노션 데일리에 매일 세 줄씩 TIL을 적어 왔는데, 그중 몇 개는 남에게도 쓸모가 있을 것 같아서
+공개된 자리에 옮겨 두기로 했습니다. 첫 글에서는 이 블로그에 무엇을 남길지, 어떻게 만들었는지만
+짧게 적어 두려고 합니다.</p>
+<h2 id="왜-또-블로그인가">왜 또 블로그인가</h2>
+<p>이미 벨로그에 정리한 글들이 있습니다. 그 글들은 공부한 내용을 <strong>처음부터 끝까지</strong> 설명하는 데
+초점이 있었습니다. 여기에는 조금 다른 것들을 남기려 합니다.</p>
+<ul>
+<li>운영하다 마주친 장애와 그 원인, 그리고 다시는 같은 일이 없게 바꾼 것</li>
+<li>코드 리뷰에서 배운 것, 반대로 리뷰를 하면서 정리하게 된 기준</li>
+<li>오픈소스에 PR을 올리며 알게 된 저장소의 관습</li>
+<li>CS 공부 중 “이건 나중에 다시 볼 것 같다” 싶은 지점</li>
+</ul>
+<p>잘 쓴 글보다, 몇 달 뒤의 나에게 다시 도움이 되는 기록에 가깝습니다.</p>
+<h2 id="여기에-자주-나올-주제">여기에 자주 나올 주제</h2>
+<p>지난 몇 달간 가장 오래 붙잡고 있었던 것은 <strong>중복 요청이 와도 결과가 한 번만 남게 만드는 일</strong>이었습니다.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">@</span><span style="color:#D73A49;--shiki-dark:#F97583">Transactional</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> void</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> grant</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(DonationCommand command) {</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    // 같은 요청이 두 번 와도 한 번만 처리되어야 한다</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (idempotencyRepository.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">exists</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(command.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">key</span><span style="color:#24292E;--shiki-dark:#E1E4E8">())) {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    idempotencyRepository.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">save</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(Idempotency.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">of</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(command.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">key</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    donationRepository.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">save</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(Donation.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">from</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(command));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    alarmPublisher.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">publish</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(Alarm.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">of</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(command));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>위 코드는 설명을 위해 줄인 것이고, 실제로는 멱등 키 저장과 본 처리의 트랜잭션 경계, 실패했을 때
+키를 되돌리는 방식까지 함께 정해야 합니다. 그런 판단의 과정을 하나씩 풀어 쓸 예정입니다.</p>
+<table>
+<thead>
+<tr>
+<th>주제</th>
+<th>다루고 싶은 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>트랜잭션</td>
+<td>경계, 격리 수준, 부분 실패</td>
+</tr>
+<tr>
+<td>동시성</td>
+<td>락, 조건부 UPDATE, 큐로 줄 세우기</td>
+</tr>
+<tr>
+<td>관측성</td>
+<td>로그 설계, 지표, 장애 회고</td>
+</tr>
+<tr>
+<td>오픈소스</td>
+<td>읽기, 기여, 리뷰 대응</td>
+</tr>
+</tbody>
+</table>
+<h2 id="이-블로그를-만든-방법">이 블로그를 만든 방법</h2>
+<p>복잡한 설정 없이 오래 굴러가게 하려고 <strong><a href="https://astro.build">Astro</a></strong> 로 만들었습니다.</p>
+<ul>
+<li>글은 마크다운 파일 하나이고, 빌드하면 정적 HTML이 됩니다.</li>
+<li>빌드 결과를 GitHub의 <code>gh-pages</code> 브랜치에 올리면 GitHub Pages가 그대로 서빙합니다. 서버도, 비용도 없습니다.</li>
+<li>본문 폰트는 <strong>Pretendard</strong>, 코드는 Shiki로 칠합니다.</li>
+<li>화면 설정이 어두우면 자동으로 다크 모드가 됩니다. 오른쪽 위 버튼으로 직접 바꿀 수도 있습니다.</li>
+</ul>
+<h2 id="새-글은-이렇게-쌓입니다">새 글은 이렇게 쌓입니다</h2>
+<p><code>src/content/blog/</code> 아래에 마크다운 파일을 하나 더하고, 맨 위에 제목과 날짜를 적으면 끝입니다.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">---</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">title: "글 제목"</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">description: "목록에 보일 한 줄 요약"</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">pubDate: 2026-12-12</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">tags: ["트랜잭션", "MySQL"]</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">---</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">본문을 여기에 씁니다.</span></span></code></pre>
+<p>빌드해서 올리고 1~2분 뒤면 글이 올라와 있습니다. RSS로 구독하실 분은 <a href="/rss.xml">여기</a>를 쓰시면 됩니다.</p>
+<p>읽어 주셔서 고맙습니다. 다음 글에서 뵙겠습니다.</p>  </div> <footer class="post-footer"> <div class="tag-row"> <a class="tag" href="/tags/회고/">
+#회고 </a><a class="tag" href="/tags/블로그/">
+#블로그 </a> </div>  <a class="edit-link" href="https://github.com/tartelettie/tartelettie.github.io/edit/main/src/content/blog/hello-blog.md" target="_blank" rel="noopener">이 글 고치기 ↗</a> </footer> </article> <script type="module">document.querySelectorAll("pre.astro-code").forEach(e=>{const n=document.createElement("div");n.className="code-wrap",e.parentNode?.insertBefore(n,e),n.appendChild(e);const t=document.createElement("button");t.type="button",t.className="copy-btn",t.textContent="복사",t.addEventListener("click",async()=>{const o=e.querySelector("code")?.innerText??e.innerText;try{await navigator.clipboard.writeText(o),t.textContent="복사됨",t.classList.add("copied"),setTimeout(()=>{t.textContent="복사",t.classList.remove("copied")},1600)}catch{t.textContent="실패"}}),n.appendChild(t)});</script>  </div> </main> <footer class="site-footer"> <div class="wrap footer-inner"> <p>© 2026 히수 · tartelettie.dev</p> <p class="footer-links"> <a href="https://github.com/tartelettie" rel="me noopener" target="_blank">GitHub</a> <span aria-hidden="true"> · </span> <a href="/rss.xml">RSS</a> </p> </div> </footer> <button id="to-top" class="to-top" type="button" aria-label="맨 위로">↑</button> <script type="module">const o=document.getElementById("to-top");if(o){const t=()=>{o.classList.toggle("show",window.scrollY>560)};window.addEventListener("scroll",t,{passive:!0}),t(),o.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})})}</script> </body> </html>
