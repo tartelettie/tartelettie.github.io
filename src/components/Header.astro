@@ -1,0 +1,66 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: '글', match: (p: string) => p === '/' || p.startsWith('/posts') },
+  { href: '/tags/', label: '태그', match: (p: string) => p.startsWith('/tags') },
+  { href: '/about/', label: '소개', match: (p: string) => p.startsWith('/about') },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-dot" aria-hidden="true"></span>tartelettie<span class="brand-tld">.dev</span>
+    </a>
+
+    <nav class="site-nav" aria-label="주요 메뉴">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class={link.match(path) ? 'active' : ''}
+            aria-current={link.match(path) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button
+      id="theme-toggle"
+      class="theme-toggle"
+      type="button"
+      aria-label="라이트/다크 모드 전환"
+      title="라이트/다크 모드 전환"
+    >
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.1"></circle>
+        <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"
+        ></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.6 14.7A8.7 8.7 0 0 1 9.3 3.4a8.7 8.7 0 1 0 11.3 11.3z"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+
+  function currentTheme(): 'light' | 'dark' {
+    const explicit = root.getAttribute('data-theme');
+    if (explicit === 'light' || explicit === 'dark') return explicit;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  toggle?.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch (e) {}
+  });
+</script>

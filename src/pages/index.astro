@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostItem from '../components/PostItem.astro';
+import { getPublishedPosts, groupByYear, tagList } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+const tags = tagList(posts);
+const years = groupByYear(posts);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <p class="eyebrow">Backend Developer</p>
+    <h1>히수의 기술 노트</h1>
+    <p>
+      만들면서 배운 것, 부딪히고 정리한 것들을 남깁니다. 트랜잭션과 동시성, 운영 중 마주친 장애,
+      읽은 코드와 오픈소스 이야기까지.
+    </p>
+    <div class="hero-meta">
+      <span><strong>{posts.length}</strong>개의 글</span>
+      <span><strong>{tags.length}</strong>개의 태그</span>
+    </div>
+  </section>
+
+  {
+    tags.length > 0 && (
+      <section class="tag-filter" aria-labelledby="tags-heading">
+        <div class="section-head">
+          <h2 id="tags-heading">태그</h2>
+          <a class="more" href="/tags/">전체 보기 →</a>
+        </div>
+        <div class="tag-row">
+          {tags.slice(0, 12).map((tag) => (
+            <a class="tag" href={`/tags/${tag.slug}/`}>
+              {tag.name}
+              <span class="count">{tag.count}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="posts-heading">
+    <div class="section-head">
+      <h2 id="posts-heading">글</h2>
+    </div>
+
+    {
+      posts.length === 0 ? (
+        <p class="empty">아직 글이 없습니다. <code>src/content/blog/</code>에 첫 글을 추가해 보세요.</p>
+      ) : (
+        years.map(([year, list]) => (
+          <div>
+            <p class="year-heading">{year}</p>
+            <div class="post-list">
+              {list.map((post) => (
+                <PostItem post={post} />
+              ))}
+            </div>
+          </div>
+        ))
+      )
+    }
+  </section>
+</BaseLayout>

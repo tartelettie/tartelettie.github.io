@@ -1,0 +1,20 @@
+---
+import { formatDateShort, readingTime, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const tags = (post.data.tags ?? []).slice(0, 3);
+---
+
+<a class="post-item" href={`/posts/${post.id}/`}>
+  <h3>{post.data.title}</h3>
+  <p class="desc">{post.data.description}</p>
+  <div class="meta">
+    <time datetime={new Date(post.data.pubDate).toISOString()}>{formatDateShort(post.data.pubDate)}</time>
+    <span>{readingTime(post.body)}분 읽기</span>
+    {tags.length > 0 && <span class="dot">{tags.join(' · ')}</span>}
+  </div>
+</a>

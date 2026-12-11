@@ -1,0 +1,135 @@
+---
+import { formatDateLong, readingTime, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  prev?: Post | null;
+  next?: Post | null;
+  headings?: Array<{ depth: number; slug: string; text: string }>;
+}
+
+const { post, prev = null, next = null, headings = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, tags = [] } = post.data;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showToc = toc.filter((h) => h.depth === 2).length >= 2;
+const edited = updatedDate && new Date(updatedDate) > new Date(pubDate);
+const editUrl = `https://github.com/tartelettie/tartelettie.github.io/edit/main/src/content/blog/${post.id}.md`;
+---
+
+<article>
+  <header class="post-header">
+    {
+      tags.length > 0 && (
+        <div class="tag-row">
+          {tags.map((tag) => (
+            <a class="tag" href={`/tags/${tag.trim().toLowerCase().replace(/\s+/g, '-')}/`}>
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    <h1 class="post-title">{title}</h1>
+
+    <div class="post-meta">
+      <time datetime={new Date(pubDate).toISOString()}>{formatDateLong(pubDate)}</time>
+      <span>{readingTime(post.body)}분 읽기</span>
+      {edited && <span class="dot">{formatDateLong(updatedDate!)} 수정</span>}
+    </div>
+  </header>
+
+  {
+    showToc && (
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ol>
+          {toc.map((h) => (
+            <li class:list={[`depth-${h.depth}`]}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )
+  }
+
+  <div class="prose">
+    <slot />
+  </div>
+
+  <footer class="post-footer">
+    {
+      tags.length > 0 && (
+        <div class="tag-row">
+          {tags.map((tag) => (
+            <a class="tag" href={`/tags/${tag.trim().toLowerCase().replace(/\s+/g, '-')}/`}>
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      (prev || next) && (
+        <nav class="post-nav" aria-label="이전/다음 글">
+          {
+            prev ? (
+              <a href={`/posts/${prev.id}/`}>
+                <span class="dir">← 이전 글</span>
+                <span class="title">{prev.data.title}</span>
+              </a>
+            ) : (
+              <span class="spacer" aria-hidden="true" />
+            )
+          }
+          {
+            next ? (
+              <a class="next" href={`/posts/${next.id}/`}>
+                <span class="dir">다음 글 →</span>
+                <span class="title">{next.data.title}</span>
+              </a>
+            ) : (
+              <span class="spacer" aria-hidden="true" />
+            )
+          }
+        </nav>
+      )
+    }
+
+    <a class="edit-link" href={editUrl} target="_blank" rel="noopener">이 글 고치기 ↗</a>
+  </footer>
+</article>
+
+<script>
+  // 코드 블록에 복사 버튼을 붙입니다.
+  document.querySelectorAll<HTMLElement>('pre.astro-code').forEach((pre) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'code-wrap';
+    pre.parentNode?.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.textContent = '복사';
+
+    btn.addEventListener('click', async () => {
+      const code = pre.querySelector('code')?.innerText ?? pre.innerText;
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = '복사됨';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = '복사';
+          btn.classList.remove('copied');
+        }, 1600);
+      } catch {
+        btn.textContent = '실패';
+      }
+    });
+
+    wrap.appendChild(btn);
+  });
+</script>

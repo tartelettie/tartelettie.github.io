@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostItem from '../../components/PostItem.astro';
+import { getPublishedPosts, tagList, tagSlug } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return tagList(posts).map((tag) => ({
+    params: { tag: tag.slug },
+    props: {
+      tagName: tag.name,
+      posts: posts.filter((post) => (post.data.tags ?? []).some((t) => tagSlug(t) === tag.slug)),
+    },
+  }));
+}
+
+const { tagName, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${tagName}`} description={`#${tagName} 태그가 붙은 글 ${posts.length}개`}>
+  <p class="eyebrow">Tag</p>
+  <h1 class="page-title">#{tagName}</h1>
+  <p class="page-lead">{posts.length}개의 글</p>
+
+  <div class="post-list">
+    {posts.map((post) => <PostItem post={post} />)}
+  </div>
+
+  <p style="margin-top:2rem"><a href="/tags/">← 모든 태그</a></p>
+</BaseLayout>
